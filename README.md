@@ -1,8 +1,8 @@
 # Moonlit Menagerie — Prism Peep Spot-the-Difference: 28 Scenes, 196 Differences, 14 Mutation Kinds, 5 Modes
 
-[![Last commit](https://img.shields.io/github/last-commit/hungndp/spot-the-difference-20261216)](https://github.com/hungndp/spot-the-difference-20261216/commits)
-[![Repo size](https://img.shields.io/github/repo-size/hungndp/spot-the-difference-20261216)](https://github.com/hungndp/spot-the-difference-20261216)
-[![License](https://img.shields.io/github/license/hungndp/spot-the-difference-20261216)](https://github.com/hungndp/spot-the-difference-20261216/blob/main/LICENSE)
+[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hungndp/spot-the-difference-20261216/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hungndp/spot-the-difference-20261216/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
 A spot-the-difference game about a travelling night menagerie. Each of the
 **28 painted scenes** hides **7 differences** between the original postcard
