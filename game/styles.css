@@ -1,0 +1,146 @@
+/* styles.css — Moonlit Menagerie chrome: deep indigo night-market frame,
+   gold ledger pills, big readable counter. Panels dominate the frame. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b2a6e 0%, #141233 55%, #0b0a24 100%);
+  color: #f4f1ff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+kbd {
+  background: #2e2a63; border: 1px solid #5750b8; border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 5px; font-size: 0.82em; font-family: inherit;
+}
+#topbar {
+  width: min(1280px, 100%);
+  display: flex; align-items: center; gap: 14px;
+  padding: 7px 14px 4px;
+}
+#brand h1 {
+  margin: 0; font-size: 25px; letter-spacing: 0.4px; white-space: nowrap;
+  background: linear-gradient(90deg, #ffd166, #ef476f 45%, #4cc9f0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#brand h1 .sig { font-weight: 800; }
+#tagline { margin: 1px 0 0; font-size: 13px; color: #c9c4ff; white-space: nowrap; }
+#ledger {
+  display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap;
+  justify-content: center; max-width: 372px;
+}
+.pill {
+  background: rgba(76, 201, 240, 0.14); border: 1.5px solid #4cc9f0;
+  color: #dff6ff; border-radius: 999px; padding: 3px 11px;
+  font-size: 14.5px; font-weight: 600; white-space: nowrap;
+}
+.pill strong { color: #fff; font-size: 16px; }
+.pill.gold { background: rgba(255, 209, 102, 0.16); border-color: #ffd166; color: #fff3d6; }
+#modes { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; max-width: 330px; }
+#modes button {
+  background: #221e52; color: #cfc9ff; border: 1.5px solid #4a44a0;
+  border-radius: 9px; padding: 5px 9px; font-size: 13px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+}
+#modes button:hover { border-color: #8be9fd; color: #fff; }
+#modes button.active {
+  background: linear-gradient(135deg, #ef476f, #b5179e);
+  border-color: #ffd166; color: #fff;
+}
+#statusbar {
+  width: min(1280px, 100%);
+  display: flex; align-items: stretch; gap: 10px;
+  padding: 4px 14px 6px;
+}
+#scene-card, #counter-card, #clock-card, #score-card {
+  background: rgba(20, 18, 58, 0.78); border: 1.5px solid #3d3890;
+  border-radius: 12px; padding: 5px 14px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+#scene-name { font-size: 21px; font-weight: 800; color: #ffe9a8; line-height: 1.1; }
+#scene-meta { font-size: 13.5px; color: #b9b3f5; font-weight: 600; }
+#counter-card { flex: 1; align-items: center; border-color: #06d6a0; }
+#counter { font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: 0.3px; }
+#found-count { color: #2bf5b6; }
+#remain-count { color: #ffd166; margin-left: 14px; }
+#pips { display: flex; gap: 7px; margin-top: 3px; }
+.pip {
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 2.5px solid #ffd166; background: transparent;
+}
+.pip.on { background: #06d6a0; border-color: #2bf5b6; box-shadow: 0 0 9px #06d6a0; }
+#clock-card { min-width: 150px; align-items: center; }
+#clock { font-size: 24px; font-weight: 900; line-height: 1.05; }
+#timer-track { width: 100%; height: 8px; background: #2a2766; border-radius: 99px; overflow: hidden; margin: 3px 0; }
+#timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #06d6a0, #ffd166, #ef476f); border-radius: 99px; }
+#hearts { font-size: 16px; letter-spacing: 3px; color: #ef476f; line-height: 1; }
+#hearts .lost { color: #4a4478; }
+#score-card { min-width: 128px; align-items: flex-end; }
+#score { font-size: 20px; font-weight: 900; color: #fff; }
+#combo { font-size: 14px; font-weight: 700; color: #f9a8d4; }
+#actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#actions button {
+  background: #221e52; color: #e8e4ff; border: 1.5px solid #4a44a0;
+  border-radius: 9px; padding: 5px 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
+}
+#actions button:hover { border-color: #ffd166; }
+#btn-peep {
+  background: linear-gradient(135deg, rgba(239,71,111,0.35), rgba(76,201,240,0.35));
+  border-color: #ef476f;
+}
+#btn-peep.held { background: linear-gradient(135deg, #ef476f, #4cc9f0); color: #fff; }
+#panels {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 0 10px;
+}
+.panel-wrap { margin: 0; }
+.panel-wrap figcaption {
+  text-align: center; font-size: 14px; font-weight: 900; letter-spacing: 2.5px;
+  color: #a5f3fc; padding: 1px 0 3px;
+}
+.panel-wrap canvas {
+  display: block; width: min(612px, 47vw); height: auto;
+  border: 3px solid #5750b8; border-radius: 14px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255,255,255,0.06);
+  cursor: crosshair; background: #141233;
+}
+#vs { align-self: center; font-size: 26px; color: #ffd166; text-shadow: 0 0 14px #ef476f; }
+#banner {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  background: rgba(11, 10, 36, 0.92); border: 2.5px solid #ffd166; border-radius: 18px;
+  padding: 18px 34px; text-align: center; font-size: 26px; font-weight: 900;
+  color: #ffe9a8; box-shadow: 0 16px 50px rgba(0,0,0,0.6); z-index: 5;
+  max-width: 86%;
+}
+#banner small { display: block; font-size: 16px; color: #cfc9ff; font-weight: 700; margin-top: 5px; }
+#atlas-bar {
+  width: min(1280px, 100%);
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 14px 8px;
+}
+#atlas-label { font-size: 13px; font-weight: 900; letter-spacing: 1.5px; color: #a5f3fc; text-align: center; line-height: 1.25; }
+#atlas-stars { color: #ffd166; font-size: 15px; }
+#atlas { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; flex: 1; }
+#atlas button {
+  background: #1c1950; border: 1.5px solid #3d3890; border-radius: 8px;
+  color: #cfc9ff; font-size: 12px; font-weight: 800; padding: 3px 0 2px;
+  cursor: pointer; line-height: 1.15;
+}
+#atlas button .st { display: block; font-size: 10.5px; color: #ffd166; letter-spacing: 1px; }
+#atlas button.current { border-color: #06d6a0; background: #0d3b33; color: #fff; }
+#atlas button.locked { opacity: 0.42; cursor: default; }
+#help { margin: 0; font-size: 12.5px; color: #9d97e8; max-width: 300px; line-height: 1.45; }
+#status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+@media (max-width: 900px) {
+  #topbar, #statusbar, #atlas-bar { flex-wrap: wrap; }
+  #brand h1 { font-size: 19px; }
+  #counter { font-size: 22px; }
+}
