@@ -1,4 +1,5 @@
 // Moonlit Menagerie — Prism Peep spot-the-difference hand-in program.
+// Ledger: 36 scenes, 288 differences, 16 mutation kinds, 6 modes, 108 stars.
 //
 // Node 22, standard library only. The game itself is the static site under
 // game/ (index.html plus its ES modules and stylesheet; it loads nothing from

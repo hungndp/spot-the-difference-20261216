@@ -1,5 +1,5 @@
 // paint.js — every painted thing in Moonlit Menagerie: backdrop horizons,
-// 33 motif painters, the 14 mutation transforms, and the twin-panel painter.
+// 33 motif painters, the 16 mutation transforms, and the twin-panel painter.
 // All art is procedural canvas work drawn from the scene data; no images.
 
 import { rng } from './scenes.js';
@@ -76,6 +76,8 @@ export function mutateSlot(slot, kind, panelW) {
     case 'pattern-swap': s.pattern = (s.pattern + 1) % 3; break;
     case 'halo-ring': s.halo = true; break;
     case 'hue-drift': s.color = hueShift(s.color, 110); break;
+    case 'outline-swap': s.outline = true; break;
+    case 'shadow-flip': s.shadowSide = -1; break;
     default: break;
   }
   return s;
@@ -472,6 +474,23 @@ function overlays(ctx, s, u) {
     ctx.beginPath(); ctx.arc(0, 0, u * 1.02, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(15,18,28,0.62)'; ctx.fill();
   }
+  if (s.outline) {
+    // Outline-swap: the twin gains a thick dashed white frame where the
+    // original wore none — a stroke-style flip, distinct from halo-ring's
+    // solid gold double circle.
+    ctx.save();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = u * 0.15;
+    ctx.setLineDash([u * 0.38, u * 0.24]);
+    ctx.beginPath(); ctx.roundRect(-u * 1.08, -u * 1.08, u * 2.16, u * 2.16, u * 0.3);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(15,18,28,0.55)';
+    ctx.lineWidth = u * 0.05;
+    ctx.beginPath(); ctx.roundRect(-u * 1.2, -u * 1.2, u * 2.4, u * 2.4, u * 0.36);
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 function paintSlot(ctx, s, w, h) {
@@ -480,6 +499,14 @@ function paintSlot(ctx, s, w, h) {
     ctx.save();
     ctx.translate(s.x * w + dx, s.y * h + dy);
     ctx.rotate(s.tilt);
+    // Every motif casts a soft drop shadow to one side; the shadow-flip
+    // mutation swaps that side on the twin. Drawn outside the mirror-flip
+    // scale so "left" and "right" mean the same on both panels.
+    ctx.beginPath();
+    ctx.ellipse((s.shadowSide || 1) * u * 0.62 * scale, u * 0.8 * scale,
+      u * 0.78 * scale, u * 0.3 * scale, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(8,8,24,0.26)';
+    ctx.fill();
     ctx.scale((s.flip ? -1 : 1) * scale, scale);
     PAINTERS[s.motif](ctx, u, s.color, s.alt);
     overlays(ctx, s, u);
@@ -575,7 +602,7 @@ function paintBackdrop(ctx, scene, w, h) {
   ctx.fillRect(0, 0, w, h);
 }
 
-// Paint one panel. `twin` applies the scene's 7 mutations; the original
+// Paint one panel. `twin` applies the scene's 8 mutations; the original
 // paints every slot untouched. `prism` (0..1) draws the Prism Peep shimmer:
 // chromatic ghost offsets on the whole panel plus rainbow halos that only
 // the mutated slots catch — the signature mechanic made visible.

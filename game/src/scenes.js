@@ -2,27 +2,29 @@
 // scene builder. Pure data and maths: no DOM, no canvas, so the same module
 // runs in the browser and under Node for the volume-ledger sanity check.
 //
-// Ledger: 28 scenes x 7 differences = 196 differences, 14 mutation kinds
-// (every kind used, by construction), 5 modes, 84 stars (3 per scene).
+// Ledger: 36 scenes x 8 differences = 288 differences, 16 mutation kinds
+// (every kind used exactly 18 times, by construction), 6 modes, 108 stars
+// (3 per scene), 64 motifs per panel (2,304 painted motifs in the atlas).
 
 export const MUTATION_KINDS = [
   'recolour', 'vanish', 'grow', 'shrink', 'mirror-flip', 'stripe-toggle',
   'slide-sideways', 'lamp-out', 'swap-topper', 'double', 'tilt',
-  'pattern-swap', 'halo-ring', 'hue-drift',
+  'pattern-swap', 'halo-ring', 'hue-drift', 'outline-swap', 'shadow-flip',
 ];
 
 export const MODES = [
-  { id: 'tour', name: 'Atlas Tour', blurb: 'All 28 scenes in order, stars and par times.' },
+  { id: 'tour', name: 'Atlas Tour', blurb: 'All 36 scenes in order, stars and par times.' },
   { id: 'sprint', name: 'Sprint 90s', blurb: 'One scene, ninety seconds, combo scoring.' },
   { id: 'zen', name: 'Zen Hunt', blurb: 'No timer, no hearts — just the hunt.' },
   { id: 'prism', name: 'Prism Trial', blurb: 'Only 3 Prism Peeps per scene. Spend them well.' },
-  { id: 'marathon', name: 'Moon Marathon', blurb: 'Chain every scene against one long clock.' },
+  { id: 'marathon', name: 'Moon Marathon', blurb: 'Chain all 36 scenes against one long clock.' },
+  { id: 'forged', name: 'Forged Twin', blurb: 'The twin is a forged postcard: wrong clicks cost double heart, no Prism Peep.' },
 ];
 
 export const TIERS = [
-  { id: 'gentle', name: 'Gentle', scenes: 10, parScale: 1.5 },
-  { id: 'keen', name: 'Keen', scenes: 10, parScale: 1.15 },
-  { id: 'master', name: 'Master', scenes: 8, parScale: 0.85 },
+  { id: 'gentle', name: 'Gentle', scenes: 12, parScale: 1.5 },
+  { id: 'keen', name: 'Keen', scenes: 12, parScale: 1.15 },
+  { id: 'master', name: 'Master', scenes: 12, parScale: 0.85 },
 ];
 
 // Each scene: a painted postcard from the menagerie's night atlas. `sky` and
@@ -56,12 +58,20 @@ export const SCENES = [
   { name: 'Orchard Dusk', backdrop: 'downs', sky: ['#7c2d12', '#ea580c'], ground: '#431407', accent: '#fde68a', par: 100, motifs: ['house', 'flower', 'bird', 'butterfly', 'sun', 'kite', 'lantern', 'hat'] },
   { name: 'Crystal Cavern', backdrop: 'reef', sky: ['#1e1b4b', '#4338ca'], ground: '#0f0d2e', accent: '#67e8f9', par: 125, motifs: ['gem', 'mushroom', 'star', 'key', 'lantern', 'shell', 'owl', 'candle'] },
   { name: 'Paper Crane Bridge', backdrop: 'canal', sky: ['#831843', '#db2777'], ground: '#500724', accent: '#fce7f3', par: 115, motifs: ['bird', 'bridge', 'lantern', 'flower', 'fish', 'boat', 'moon', 'butterfly'] },
+  { name: 'Sapphire Souk', backdrop: 'market', sky: ['#172554', '#1d4ed8'], ground: '#111827', accent: '#fbbf24', par: 118, motifs: ['gem', 'lantern', 'bottle', 'key', 'hat', 'bell', 'umbrella', 'teapot'] },
+  { name: 'Aurora Fjord', backdrop: 'harbor', sky: ['#042f2e', '#0f766e'], ground: '#082f49', accent: '#a7f3d0', par: 122, motifs: ['boat', 'pine', 'star', 'fish', 'anchor', 'moon', 'lantern', 'bird'] },
+  { name: 'Ember Conservatory', backdrop: 'garden', sky: ['#431407', '#9a3412'], ground: '#1c0a02', accent: '#fdba74', par: 116, motifs: ['flower', 'butterfly', 'candle', 'mushroom', 'teapot', 'bird', 'gem', 'lantern'] },
+  { name: 'Midnight Carousel', backdrop: 'fair', sky: ['#2e1065', '#7c3aed'], ground: '#1e1b4b', accent: '#f0abfc', par: 124, motifs: ['wheel', 'balloon', 'drum', 'star', 'hat', 'kite', 'bell', 'flag'] },
+  { name: 'Opal Grotto', backdrop: 'reef', sky: ['#134e4a', '#2dd4bf'], ground: '#042f2e', accent: '#fda4af', par: 126, motifs: ['shell', 'gem', 'fish', 'star', 'anchor', 'bottle', 'mushroom', 'candle'] },
+  { name: 'Starlit Vineyard', backdrop: 'downs', sky: ['#1e1b4b', '#6d28d9'], ground: '#14532d', accent: '#fde68a', par: 120, motifs: ['house', 'flower', 'moon', 'star', 'bird', 'lantern', 'butterfly', 'bottle'] },
+  { name: 'Clocktower Arcade', backdrop: 'terrace', sky: ['#111827', '#57534e'], ground: '#1c1917', accent: '#facc15', par: 128, motifs: ['tower', 'wheel', 'key', 'bell', 'lantern', 'hat', 'umbrella', 'flag'] },
+  { name: 'Forged Postcard Vault', backdrop: 'stage', sky: ['#450a0a', '#991b1b'], ground: '#1f0505', accent: '#fde68a', par: 135, motifs: ['key', 'gem', 'owl', 'moon', 'star', 'hat', 'bell', 'candle'] },
   { name: 'Grand Menagerie', backdrop: 'fair', sky: ['#422006', '#b45309'], ground: '#290f02', accent: '#fde68a', par: 130, motifs: ['owl', 'hat', 'wheel', 'drum', 'balloon', 'bell', 'star', 'key'] },
   { name: 'Finale Fireworks', backdrop: 'hill', sky: ['#020617', '#1e293b'], ground: '#020617', accent: '#fda4af', par: 120, motifs: ['star', 'rocket', 'lantern', 'flag', 'moon', 'gem', 'kite', 'bell'] },
 ];
 
-export const DIFFS_PER_SCENE = 7;
-export const MOTIFS_PER_PANEL = 56;
+export const DIFFS_PER_SCENE = 8;
+export const MOTIFS_PER_PANEL = 64;
 
 // Small deterministic PRNG (mulberry32): same seed, same painted panel, on
 // every machine and every run — the twin panels must differ only where a
@@ -82,25 +92,26 @@ const PALETTE = [
   '#80ed99', '#ff9e6d', '#4cc9f0', '#f72585', '#ffe66d', '#90e0a8',
 ];
 
-// Lay out one scene: a jittered 8x7 lattice of motifs inside the unit panel
-// (coordinates 0..1), then choose 7 well-spread slots to mutate. Mutation
-// kinds cycle through all 14 across the atlas, so every kind is used exactly
-// 14 times over 28 scenes x 7 differences.
+// Lay out one scene: a jittered 8x8 lattice of motifs inside the unit panel
+// (coordinates 0..1), then choose 8 well-spread slots to mutate. Mutation
+// kinds cycle through all 16 across the atlas, so every kind is used exactly
+// 18 times over 36 scenes x 8 differences: (index * 8 + k) % 16 visits each
+// residue 18 times because 36 scenes alternate the two halves of the cycle.
 export function buildScene(index) {
   const spec = SCENES[index];
   const rand = rng(0x9e3779b9 ^ (index * 2654435761));
   const cols = 8;
-  const rows = 7;
+  const rows = 8;
   const slots = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const jx = (rand() - 0.5) * 0.055;
-      const jy = (rand() - 0.5) * 0.06;
+      const jx = (rand() - 0.5) * 0.05;
+      const jy = (rand() - 0.5) * 0.045;
       slots.push({
         id: r * cols + c,
         x: 0.07 + (c / (cols - 1)) * 0.86 + jx,
-        y: 0.12 + (r / (rows - 1)) * 0.78 + jy,
-        size: 0.04 + rand() * 0.02,
+        y: 0.1 + (r / (rows - 1)) * 0.8 + jy,
+        size: 0.034 + rand() * 0.016,
         motif: spec.motifs[Math.floor(rand() * spec.motifs.length)],
         color: PALETTE[Math.floor(rand() * PALETTE.length)],
         alt: PALETTE[Math.floor(rand() * PALETTE.length)],
@@ -111,11 +122,16 @@ export function buildScene(index) {
         tilt: (rand() - 0.5) * 0.35,
         dim: false,
         halo: false,
+        outline: false,
+        shadowSide: 1,
       });
     }
   }
-  // Pick 7 mutation slots with a minimum separation so differences never
-  // crowd each other: shuffle candidate order, accept greedily.
+  // Pick 8 mutation slots with a minimum separation so differences never
+  // crowd each other: shuffle candidate order, accept greedily. The 0.17
+  // floor (down from 0.19 at 7 diffs) still keeps every pair of markers
+  // from overlapping on the 8x8 lattice; Node verification records the
+  // actual minimum separation across the atlas.
   const order = slots.map((s) => s.id);
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
@@ -125,7 +141,7 @@ export function buildScene(index) {
   for (const id of order) {
     if (chosen.length >= DIFFS_PER_SCENE) break;
     const s = slots[id];
-    if (chosen.every((o) => Math.hypot(o.x - s.x, o.y - s.y) > 0.19)) chosen.push(s);
+    if (chosen.every((o) => Math.hypot(o.x - s.x, o.y - s.y) > 0.17)) chosen.push(s);
   }
   // Fallback (never expected with this lattice): fill from the shuffled rest.
   for (const id of order) {
@@ -139,7 +155,7 @@ export function buildScene(index) {
     y: slot.y,
     r: Math.max(0.055, slot.size * 1.15),
   }));
-  const tier = index < 10 ? TIERS[0] : index < 20 ? TIERS[1] : TIERS[2];
+  const tier = index < 12 ? TIERS[0] : index < 24 ? TIERS[1] : TIERS[2];
   return { index, spec, slots, diffs, tier, par: Math.round(spec.par * tier.parScale) };
 }
 

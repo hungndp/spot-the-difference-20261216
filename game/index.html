@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moonlit Menagerie — Prism Peep Spot-the-Difference: 28 Scenes, 196 Differences, 14 Mutation Kinds, 5 Modes</title>
+<title>Moonlit Menagerie — Prism Peep Spot-the-Difference: 36 Scenes, 288 Differences, 16 Mutation Kinds, 6 Modes</title>
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
     <p id="tagline">Hold <kbd>P</kbd> — only the true differences catch the prism rainbow.</p>
   </div>
   <nav id="ledger" aria-label="Game contents">
-    <span class="pill"><strong>28</strong> scenes</span>
-    <span class="pill"><strong>196</strong> differences</span>
-    <span class="pill"><strong>14</strong> mutation kinds</span>
-    <span class="pill"><strong>5</strong> modes</span>
-    <span class="pill gold"><strong id="star-total">0/84</strong> stars</span>
+    <span class="pill"><strong>36</strong> scenes</span>
+    <span class="pill"><strong>288</strong> differences</span>
+    <span class="pill"><strong>16</strong> mutation kinds</span>
+    <span class="pill"><strong>6</strong> modes</span>
+    <span class="pill gold"><strong id="star-total">0/108</strong> stars</span>
   </nav>
   <nav id="modes" aria-label="Modes"></nav>
 </header>
@@ -25,10 +25,10 @@
 <section id="statusbar">
   <div id="scene-card">
     <div id="scene-name">Lantern Quay</div>
-    <div id="scene-meta">Scene 1/28 · Gentle · par 2:23</div>
+    <div id="scene-meta">Scene 1/36 · Gentle · par 2:23</div>
   </div>
   <div id="counter-card" aria-live="polite">
-    <div id="counter"><span id="found-count">0 found</span><span id="remain-count">7 remain</span></div>
+    <div id="counter"><span id="found-count">0 found</span><span id="remain-count">8 remain</span></div>
     <div id="pips" aria-hidden="true"></div>
   </div>
   <div id="clock-card">
@@ -56,16 +56,16 @@
   <div id="vs" aria-hidden="true">✦</div>
   <figure class="panel-wrap">
     <figcaption>TWIN — spot what changed</figcaption>
-    <canvas id="panel-b" width="612" height="528" aria-label="Twin picture with seven differences. Click a difference."></canvas>
+    <canvas id="panel-b" width="612" height="528" aria-label="Twin picture with eight differences. Click a difference."></canvas>
   </figure>
   <div id="banner" hidden></div>
 </main>
 
 <footer id="atlas-bar">
-  <div id="atlas-label">ATLAS<br><span id="atlas-stars">0/84 ★</span></div>
+  <div id="atlas-label">ATLAS<br><span id="atlas-stars">0/108 ★</span></div>
   <div id="atlas" role="navigation" aria-label="Scene atlas"></div>
   <p id="help">Click either picture where they differ · <kbd>H</kbd> hint · hold <kbd>P</kbd> Prism Peep ·
-  <kbd>1</kbd>–<kbd>5</kbd> modes · <kbd>N</kbd> next · <kbd>R</kbd> restart · <kbd>M</kbd> sound</p>
+  <kbd>1</kbd>–<kbd>6</kbd> modes · <kbd>N</kbd> next · <kbd>R</kbd> restart</p>
 </footer>
 <p id="status" role="status" aria-live="polite"></p>
 <script type="module" src="./src/ui.js"></script>

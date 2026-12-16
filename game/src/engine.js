@@ -33,7 +33,10 @@ export class Hunt {
     this.hintsLeft = this.mode.id === 'zen' ? 99 : 3;
     this.hintDiff = -1;               // diff index currently hinted
     this.hintUntil = 0;
-    this.peepsLeft = this.mode.id === 'prism' ? 3 : Infinity;
+    // Forged Twin: the twin postcard is a forgery, so the prism refuses it
+    // (no Prism Peep at all) and a wrong click costs double heart below.
+    this.peepsLeft = this.mode.id === 'prism' ? 3
+      : this.mode.id === 'forged' ? 0 : Infinity;
     this.peeping = false;
     this.elapsed = 0;                 // seconds hunted
     this.timeLeft = this.mode.id === 'sprint' ? 90
@@ -85,8 +88,11 @@ export class Hunt {
     }
     this.misses += 1;
     this.combo = 0;
-    if (this.hearts !== Infinity) this.hearts -= 1;
-    this.score = Math.max(0, this.score - 40);
+    // Forged Twin doubles the heart cost of a wrong click (and its score
+    // penalty): two careless clicks end the hunt.
+    const heartCost = this.mode.id === 'forged' ? 2 : 1;
+    if (this.hearts !== Infinity) this.hearts -= heartCost;
+    this.score = Math.max(0, this.score - 40 * heartCost);
     this.lastEvent = { type: 'miss', x, y, at: now };
     if (this.hearts <= 0) {
       this.finished = true;

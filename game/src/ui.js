@@ -81,10 +81,14 @@ function drawMarker(ctx, d, now) {
   const r = Math.max(30, d.r * PW * 0.78);
   const pulse = 1 + 0.05 * Math.sin(now / 240);
   ctx.save();
+  // Dark halo under the ring so markers never blend into dense clusters,
+  // then the teal ring, then a bright white outer edge.
+  ctx.beginPath(); ctx.arc(x, y, r * pulse + 5, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(6,10,28,0.75)'; ctx.lineWidth = 13; ctx.stroke();
   ctx.beginPath(); ctx.arc(x, y, r * pulse, 0, Math.PI * 2);
-  ctx.strokeStyle = '#06d6a0'; ctx.lineWidth = 7; ctx.stroke();
-  ctx.beginPath(); ctx.arc(x, y, r * pulse + 6, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.strokeStyle = '#06d6a0'; ctx.lineWidth = 8; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y, r * pulse + 7, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 3.5; ctx.stroke();
   // Tick badge at the ring's top-right.
   const bx = x + r * 0.72; const by = y - r * 0.72;
   ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2);
@@ -153,7 +157,7 @@ function refreshHud() {
   const s = hunt.scene;
   $('scene-name').textContent = s.spec.name;
   $('scene-meta').textContent =
-    `Scene ${s.index + 1}/28 · ${s.tier.name} · par ${formatClock(hunt.par)} · ${hunt.mode.name}`;
+    `Scene ${s.index + 1}/${ATLAS.length} · ${s.tier.name} · par ${formatClock(hunt.par)} · ${hunt.mode.name}`;
   $('found-count').textContent = `${hunt.found.size} found`;
   $('remain-count').textContent = `${hunt.remain} remain`;
   const pips = $('pips');
@@ -178,9 +182,12 @@ function refreshHud() {
   $('hints-left').textContent = hunt.hintsLeft > 90 ? '∞' : `×${hunt.hintsLeft}`;
   $('peeps-left').textContent = hunt.peepsLeft === Infinity ? '' : `×${hunt.peepsLeft}`;
   $('btn-peep').classList.toggle('held', hunt.peeping);
+  $('btn-peep').disabled = hunt.mode.id === 'forged';
+  $('btn-peep').title = hunt.mode.id === 'forged'
+    ? 'Forged Twin: the prism refuses a forged postcard' : 'Hold for Prism Peep';
   const stars = totalStars(progress);
-  $('star-total').textContent = `${stars}/84`;
-  $('atlas-stars').textContent = `${stars}/84 ★`;
+  $('star-total').textContent = `${stars}/${ATLAS.length * 3}`;
+  $('atlas-stars').textContent = `${stars}/${ATLAS.length * 3} ★`;
   document.querySelectorAll('#modes button').forEach((b) => {
     b.classList.toggle('active', b.dataset.mode === hunt.mode.id);
   });
@@ -218,7 +225,7 @@ function finishIfNeeded() {
   if (hunt.failed) {
     sfx.fail();
     showBanner(`Out of luck in ${hunt.scene.spec.name}` +
-      `<small>${hunt.found.size} of 7 found · press R to retry, N for the next scene</small>`);
+      `<small>${hunt.found.size} of ${DIFFS_PER_SCENE} found · press R to retry, N for the next scene</small>`);
   } else {
     sfx.clear();
     showBanner(`✦ ${hunt.scene.spec.name} cleared — ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}` +
@@ -266,7 +273,7 @@ window.addEventListener('keydown', (e) => {
   else if (k === 'r') startHunt(hunt.scene.index, hunt.mode.id);
   else if (k === 'n' || k === 'enter') nextScene();
   else if (k === 'm') { soundOn = !soundOn; }
-  else if (k >= '1' && k <= '5') startHunt(hunt.scene.index, MODES[Number(k) - 1].id);
+  else if (k >= '1' && k <= String(MODES.length)) startHunt(hunt.scene.index, MODES[Number(k) - 1].id);
   else if (k === 'arrowright') nextScene();
   else if (k === 'arrowleft') {
     startHunt((hunt.scene.index + ATLAS.length - 1) % ATLAS.length, hunt.mode.id);
@@ -319,11 +326,15 @@ const params = new URLSearchParams(location.search);
 const showcase = params.has('shot');
 
 function poseShot(n) {
+  // Poses at the 8-difference ledger: cover 4 found/4 remain; Prism Peep
+  // 3/5 on an odd scene so its diff cycle includes outline-swap and
+  // shadow-flip; hint 6/2; Master scene 34/36 in Forged Twin, 5/3, with
+  // the atlas at 79/108 stars.
   const poses = {
-    1: { scene: 0, mode: 'tour', found: [0, 2, 4], elapsed: 47, score: 640, combo: 3, stars: 9, unlocked: 5 },
-    2: { scene: 8, mode: 'prism', found: [1, 5], elapsed: 63, score: 410, combo: 2, peep: true, peepsLeft: 2, stars: 27, unlocked: 12 },
-    3: { scene: 2, mode: 'sprint', found: [0, 1, 3, 4, 6], elapsed: 38, timeLeft: 52, score: 1180, combo: 5, hint: true, stars: 18, unlocked: 9 },
-    4: { scene: 25, mode: 'marathon', found: [0, 2, 3, 5], elapsed: 84, score: 920, combo: 4, stars: 61, unlocked: 26 },
+    1: { scene: 0, mode: 'tour', found: [0, 2, 4, 6], elapsed: 52, score: 860, combo: 4, stars: 12, unlocked: 6 },
+    2: { scene: 21, mode: 'prism', found: [1, 3, 5], elapsed: 68, score: 640, combo: 3, peep: true, peepsLeft: 2, stars: 54, unlocked: 24 },
+    3: { scene: 2, mode: 'sprint', found: [0, 1, 3, 4, 6, 7], elapsed: 41, timeLeft: 49, score: 1420, combo: 6, hint: true, stars: 27, unlocked: 12 },
+    4: { scene: 33, mode: 'forged', found: [0, 2, 3, 5, 7], elapsed: 96, score: 1180, combo: 5, stars: 79, unlocked: 34 },
   };
   const pose = poses[n] || poses[1];
   progress = freshProgress();
